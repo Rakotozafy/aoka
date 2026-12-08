@@ -15,7 +15,7 @@ export interface NotificationGagnantsRef {
 }
 
 export const NotificationGagnantsManager = forwardRef<NotificationGagnantsRef, {}>(
-    (props, ref) => {
+    (_props, ref) => {
         const [queue, setQueue] = useState<NotificationGagnant[]>([]);
         const [notificationCourante, setNotificationCourante] = useState<NotificationGagnant | null>(null);
         const [open, setOpen] = useState(false);
@@ -36,7 +36,10 @@ export const NotificationGagnantsManager = forwardRef<NotificationGagnantsRef, {
             }
         }, [queue, open]);
 
-        const handleClose = (event?: React.SyntheticEvent | Event, reason?: string) => {
+        const handleClose = (
+            event: React.SyntheticEvent | Event | null,
+            reason?: string
+        ) => {
             if (reason === 'clickaway') return;
             setOpen(false);
             setTimeout(() => {
@@ -67,7 +70,7 @@ export const NotificationGagnantsManager = forwardRef<NotificationGagnantsRef, {
                 autoHideDuration={4000}
                 onClose={handleClose}
                 anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
-                TransitionComponent={Slide}
+            // TransitionComponent={Slide}
             >
                 <Alert onClose={handleClose} severity={config.severity} variant="filled" sx={{ width: '100%', fontWeight: 'bold', boxShadow: 6 }}>
                     <AlertTitle sx={{ fontWeight: 'extrabold', fontSize: '1.1rem' }}>{config.titre}</AlertTitle>

@@ -11,7 +11,14 @@ const UTILISATEURS_VIRTUELS = [
     { id: 5, nom: 'Miora', avatar: 'https://i.pravatar.cc/150?img=20' },
     { id: 6, nom: 'Mamy', avatar: 'https://i.pravatar.cc/150?img=33' }
 ];
-
+interface AvatarActif {
+    uniqueId: number;
+    startX: number;
+    startY: number;
+    id: number;
+    nom: string;
+    avatar: string;
+}
 export default function CountdownSalle({
     titre = "Compte à rebours de la salle",
     tempsRestant = 0, // En secondes (ou timestamp de fin si géré avec liveState)
@@ -19,8 +26,7 @@ export default function CountdownSalle({
 }) {
     // On gère un temps en millisecondes pour permettre l'affichage fluide des dixièmes/centièmes
     const [msRestantes, setMsRestantes] = useState(tempsRestant * 1000);
-    const [avatarsActifs, setAvatarsActifs] = useState([]);
-
+    const [avatarsActifs, setAvatarsActifs] = useState<AvatarActif[]>([]);
     // Synchronisation si le parent change le temps restant
     useEffect(() => {
         setMsRestantes(tempsRestant * 1000);
@@ -67,8 +73,8 @@ export default function CountdownSalle({
     // Les tierces (dixièmes et centièmes) basées sur les millisecondes restantes
     const tierces = Math.floor((msRestantes % 1000) / 10);
 
-    const formatChiffre = (val) => String(val).padStart(2, '0');
-
+    const formatChiffre = (val: number) =>
+        String(val).padStart(2, '0');
     // Condition pour savoir si on entre dans les 10 dernières secondes palpitantes
     const estUrgent = heures === 0 && minutes === 0 && secs <= 10;
 

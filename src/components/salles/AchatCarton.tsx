@@ -1,38 +1,99 @@
 import { useState, useMemo } from 'react';
+import type { ChangeEvent } from 'react';
+
 import {
-    Paper, Typography, Box, Button, CircularProgress,
-    Alert, Chip, Pagination
+    Paper,
+    Typography,
+    Box,
+    Button,
+    CircularProgress,
+    Alert,
+    Chip,
+    Pagination
 } from '@mui/material';
+
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import DeleteSweepIcon from '@mui/icons-material/DeleteSweep';
 import ConfirmationNumberIcon from '@mui/icons-material/ConfirmationNumber';
 import TimerIcon from '@mui/icons-material/Timer';
+
 import Carton from '../Carton/Carton';
+
+// ==========================================
+// TYPES TYPESCRIPT
+// ==========================================
+
+interface CartonType {
+    _id?: string;
+    id?: string | number;
+    numeroGlobal?: number;
+    prix?: number;
+    [key: string]: any;
+}
+
+interface AchatCartonsProps {
+    titre?: string;
+    catalogue?: CartonType[];
+    cartonsSelectionnes?: string[];
+    loadingCatalogue?: boolean;
+    achatMessage?: string;
+    erreurAchat?: string;
+    rebuyTimeLeft?: number;
+    onToggleSelect: (id: string) => void;
+    onClearSelection: () => void;
+    maxCarton?: number;
+    onAcheter: () => void;
+    nombreCartonsPossedes?: number;
+}
+
+// ==========================================
+// CONSTANTES
+// ==========================================
 
 const THEMES_DISPONIBLES = ['purple', 'blue', 'green', 'red'];
 
+// ==========================================
+// COMPOSANT
+// ==========================================
+
 export default function AchatCartons({
-    titre,
+    titre = '',
     catalogue = [],
     cartonsSelectionnes = [],
     loadingCatalogue = false,
     achatMessage = '',
     erreurAchat = '',
-    rebuyTimeLeft = 0, // <-- NOUVELLE PROP AJOUTÉE ICI
+    rebuyTimeLeft = 0,
     onToggleSelect,
     onClearSelection,
     maxCarton = 5,
     onAcheter,
-    nombreCartonsPossedes
+    nombreCartonsPossedes = 0
 
-}) {
-    const [page, setPage] = useState(1);
+}: AchatCartonsProps) {
+
+    const [page, setPage] = useState<number>(1);
+
     const cartonsParPage = 20;
 
+    // ==========================================
+    // PAGINATION
+    // ==========================================
+
     const totalPages = Math.ceil(catalogue.length / cartonsParPage);
+
     const indexDernierCarton = page * cartonsParPage;
+
     const indexPremierCarton = indexDernierCarton - cartonsParPage;
-    const cartonsAffiches = catalogue.slice(indexPremierCarton, indexDernierCarton);
+
+    const cartonsAffiches = catalogue.slice(
+        indexPremierCarton,
+        indexDernierCarton
+    );
+
+    // ==========================================
+    // LIMITES D'ACHAT
+    // ==========================================
 
     const cartonsRestants = Math.max(
         0,
@@ -44,35 +105,90 @@ export default function AchatCartons({
 
     const limiteAchatAtteinte = cartonsRestants === 0;
 
+    // ==========================================
+    // THEMES DES CARTONS
+    // ==========================================
 
-    const mapThemesCartons = useMemo(() => {
-        const map = {};
+    const mapThemesCartons = useMemo<Record<string, string>>(() => {
+
+        const map: Record<string, string> = {};
+
         catalogue.forEach((carton, idx) => {
-            const id = carton._id || carton.id || idx;
-            const themeIndex = (Math.sin(idx * 9999 + 1) * 10000) & 0x7fffffff;
-            map[id] = THEMES_DISPONIBLES[themeIndex % THEMES_DISPONIBLES.length];
+
+            const id = String(carton._id ?? carton.id ?? idx);
+
+            const themeIndex =
+                (Math.sin(idx * 9999 + 1) * 10000) & 0x7fffffff;
+
+            map[id] = THEMES_DISPONIBLES[
+                themeIndex % THEMES_DISPONIBLES.length
+            ];
+
         });
+
         return map;
+
     }, [catalogue]);
 
-    const handlePageChange = (event, value) => {
+    // ==========================================
+    // CHANGEMENT DE PAGE
+    // ==========================================
+
+    const handlePageChange = (
+        _event: ChangeEvent<unknown>,
+        value: number
+    ) => {
+
         setPage(value);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+
     };
 
-    const prixUnitaire = catalogue[0]?.prix || 100;
-    const prixTotal = cartonsSelectionnes.length * prixUnitaire;
+    // ==========================================
+    // CALCUL DU PRIX
+    // ==========================================
 
-    // Fonction de formatage pour transformer les secondes en MM:SS (ex: 01:30)
-    const formaterTemps = (secondes) => {
-        if (!secondes || secondes <= 0) return "00:00";
+    const prixUnitaire = catalogue[0]?.prix ?? 100;
+
+    const prixTotal =
+        cartonsSelectionnes.length * prixUnitaire;
+
+    // ==========================================
+    // FORMATAGE DU TEMPS
+    // ==========================================
+
+    const formaterTemps = (secondes: number): string => {
+
+        if (!secondes || secondes <= 0) {
+            return '00:00';
+        }
+
         const m = Math.floor(secondes / 60);
+
         const s = secondes % 60;
+
         return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+
     };
+
+    // ==========================================
+    // AFFICHAGE
+    // ==========================================
 
     return (
-        <Box sx={{ position: 'relative', pb: { xs: 14, sm: 12 }, width: '100%', boxSizing: 'border-box' }}>
+
+        <Box
+            sx={{
+                position: 'relative',
+                pb: { xs: 14, sm: 12 },
+                width: '100%',
+                boxSizing: 'border-box'
+            }}
+        >
 
             <Paper
                 elevation={0}
@@ -90,7 +206,9 @@ export default function AchatCartons({
                     overflow: 'hidden'
                 }}
             >
-                {/* Header */}
+
+                {/* HEADER */}
+
                 <Box
                     sx={{
                         display: 'flex',
@@ -101,11 +219,13 @@ export default function AchatCartons({
                         mb: 3
                     }}
                 >
+
                     <Box>
+
                         <Typography
                             variant="h5"
                             sx={{
-                                fontWeight: '900',
+                                fontWeight: 900,
                                 color: '#f8fafc',
                                 letterSpacing: '-0.5px',
                                 fontSize: { xs: '1.2rem', sm: '1.6rem' },
@@ -114,17 +234,41 @@ export default function AchatCartons({
                         >
                             {titre}
                         </Typography>
-                        <Typography variant="body2" sx={{ color: '#94a3b8', mt: 0.5, fontSize: { xs: '0.75rem', sm: '0.875rem' } }}>
+
+                        <Typography
+                            variant="body2"
+                            sx={{
+                                color: '#94a3b8',
+                                mt: 0.5,
+                                fontSize: {
+                                    xs: '0.75rem',
+                                    sm: '0.875rem'
+                                }
+                            }}
+                        >
                             Vous pouvez sélectionner jusqu'à {cartonsRestants} carton(s).
                             Limite : {maxCarton} cartons par joueur.
                         </Typography>
+
                     </Box>
 
-                    {/* Section droite du Header : Solde + Timer Rebuy optionnel */}
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, alignSelf: { xs: 'stretch', sm: 'auto' }, flexWrap: 'wrap' }}>
+                    {/* TIMER REBUY */}
 
-                        {/* --- AFFICHAGE DU COMPTE À REBOURS REBUY SI ACTIF --- */}
+                    <Box
+                        sx={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: 1.5,
+                            alignSelf: {
+                                xs: 'stretch',
+                                sm: 'auto'
+                            },
+                            flexWrap: 'wrap'
+                        }}
+                    >
+
                         {rebuyTimeLeft > 0 && (
+
                             <Box
                                 sx={{
                                     display: 'flex',
@@ -138,48 +282,134 @@ export default function AchatCartons({
                                     animation: 'pulse 2s infinite'
                                 }}
                             >
-                                <TimerIcon sx={{ color: '#38bdf8', fontSize: '1.2rem' }} />
-                                <Typography variant="caption" sx={{ color: '#38bdf8', fontWeight: '700' }}>
+
+                                <TimerIcon
+                                    sx={{
+                                        color: '#38bdf8',
+                                        fontSize: '1.2rem'
+                                    }}
+                                />
+
+                                <Typography
+                                    variant="caption"
+                                    sx={{
+                                        color: '#38bdf8',
+                                        fontWeight: 700
+                                    }}
+                                >
                                     Fermeture dans : {formaterTemps(rebuyTimeLeft)}
                                 </Typography>
+
                             </Box>
+
                         )}
 
                     </Box>
+
                 </Box>
 
-                {/* Alertes */}
+                {/* ALERTES */}
+
                 {achatMessage && (
-                    <Alert severity="success" sx={{ mb: 2.5, borderRadius: '12px', bgcolor: '#064e3b', color: '#a7f3d0' }}>
+
+                    <Alert
+                        severity="success"
+                        sx={{
+                            mb: 2.5,
+                            borderRadius: '12px',
+                            bgcolor: '#064e3b',
+                            color: '#a7f3d0'
+                        }}
+                    >
                         {achatMessage}
                     </Alert>
-                )}
-                {erreurAchat && (
-                    <Alert severity="error" sx={{ mb: 2.5, borderRadius: '12px', bgcolor: '#7f1d1d', color: '#fca5a5' }}>
-                        {erreurAchat}
-                    </Alert>
+
                 )}
 
-                {/* Grille */}
+                {erreurAchat && (
+
+                    <Alert
+                        severity="error"
+                        sx={{
+                            mb: 2.5,
+                            borderRadius: '12px',
+                            bgcolor: '#7f1d1d',
+                            color: '#fca5a5'
+                        }}
+                    >
+                        {erreurAchat}
+                    </Alert>
+
+                )}
+
+                {/* GRILLE */}
+
                 {loadingCatalogue ? (
-                    <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', py: 8 }}>
-                        <CircularProgress size={44} thickness={4} sx={{ color: '#38bdf8' }} />
-                        <Typography sx={{ color: '#94a3b8', mt: 2, fontWeight: '500' }}>
+
+                    <Box
+                        sx={{
+                            display: 'flex',
+                            flexDirection: 'column',
+                            alignItems: 'center',
+                            py: 8
+                        }}
+                    >
+
+                        <CircularProgress
+                            size={44}
+                            thickness={4}
+                            sx={{ color: '#38bdf8' }}
+                        />
+
+                        <Typography
+                            sx={{
+                                color: '#94a3b8',
+                                mt: 2,
+                                fontWeight: 500
+                            }}
+                        >
                             Chargement des cartons...
                         </Typography>
+
                     </Box>
+
                 ) : catalogue.length === 0 ? (
+
                     <Paper
                         variant="outlined"
-                        sx={{ p: 4, textAlign: 'center', borderRadius: '16px', bgcolor: '#1e293b', borderColor: '#334155', borderStyle: 'dashed' }}
+                        sx={{
+                            p: 4,
+                            textAlign: 'center',
+                            borderRadius: '16px',
+                            bgcolor: '#1e293b',
+                            borderColor: '#334155',
+                            borderStyle: 'dashed'
+                        }}
                     >
-                        <ConfirmationNumberIcon sx={{ fontSize: 40, color: '#64748b', mb: 1 }} />
-                        <Typography sx={{ color: '#94a3b8', fontWeight: '500' }}>
+
+                        <ConfirmationNumberIcon
+                            sx={{
+                                fontSize: 40,
+                                color: '#64748b',
+                                mb: 1
+                            }}
+                        />
+
+                        <Typography
+                            sx={{
+                                color: '#94a3b8',
+                                fontWeight: 500
+                            }}
+                        >
                             Aucun carton disponible dans le catalogue pour le moment.
                         </Typography>
+
                     </Paper>
+
                 ) : (
+
                     <>
+
                         <Box
                             sx={{
                                 display: 'grid',
@@ -189,45 +419,80 @@ export default function AchatCartons({
                                     md: 'repeat(3, 1fr)',
                                     lg: 'repeat(4, 1fr)'
                                 },
-                                gap: { xs: '8px', sm: '12px', md: '16px' },
+                                gap: {
+                                    xs: '8px',
+                                    sm: '12px',
+                                    md: '16px'
+                                },
                                 width: '100%',
                                 boxSizing: 'border-box',
                                 justifyItems: 'center'
                             }}
                         >
-                            {cartonsAffiches.map((carton) => {
-                                const id = carton._id || carton.id;
-                                const isSelected = cartonsSelectionnes.includes(id);
-                                const themeMelange = mapThemesCartons[id] || 'purple';
+
+                            {cartonsAffiches.map((carton, idx) => {
+
+                                const id = String(
+                                    carton._id ?? carton.id ?? `${indexPremierCarton + idx}`
+                                );
+
+                                const isSelected =
+                                    cartonsSelectionnes.includes(id);
+
+                                const themeMelange =
+                                    mapThemesCartons[id] || 'purple';
 
                                 return (
-                                    <Box key={id} sx={{ width: '100%' }}>
+
+                                    <Box
+                                        key={id}
+                                        sx={{ width: '100%' }}
+                                    >
 
                                         <Carton
                                             carton={carton}
-                                            titre={`N° ${carton.numeroGlobal}`}
+                                            titre={`N° ${carton.numeroGlobal ?? ''}`}
                                             isSelected={isSelected}
                                             estLimiteAtteinte={
                                                 !isSelected &&
-                                                cartonsSelectionnes.length >= cartonsRestants
+                                                estLimiteAtteinte
                                             }
                                             colorTheme={themeMelange}
                                             onClick={() => {
+
                                                 if (
                                                     !isSelected &&
                                                     cartonsSelectionnes.length >= cartonsRestants
-                                                ) return;
+                                                ) {
+                                                    return;
+                                                }
 
                                                 onToggleSelect(id);
+
                                             }}
                                         />
+
                                     </Box>
+
                                 );
+
                             })}
+
                         </Box>
 
+                        {/* PAGINATION */}
+
                         {totalPages > 1 && (
-                            <Box sx={{ display: 'flex', justifyContent: 'center', mt: 3, mb: 1 }}>
+
+                            <Box
+                                sx={{
+                                    display: 'flex',
+                                    justifyContent: 'center',
+                                    mt: 3,
+                                    mb: 1
+                                }}
+                            >
+
                                 <Pagination
                                     count={totalPages}
                                     page={page}
@@ -237,26 +502,37 @@ export default function AchatCartons({
                                     sx={{
                                         '& .MuiPaginationItem-root': {
                                             color: '#94a3b8',
-                                            fontWeight: '700',
+                                            fontWeight: 700,
                                             borderRadius: '8px',
+
                                             '&.Mui-selected': {
                                                 backgroundColor: '#0284c7',
                                                 color: '#ffffff',
-                                                '&:hover': { backgroundColor: '#0369a1' }
+
+                                                '&:hover': {
+                                                    backgroundColor: '#0369a1'
+                                                }
                                             },
+
                                             '&:hover': {
                                                 backgroundColor: 'rgba(255, 255, 255, 0.08)'
                                             }
                                         }
                                     }}
                                 />
+
                             </Box>
+
                         )}
+
                     </>
+
                 )}
+
             </Paper>
 
             {/* FOOTER FLOTTANT */}
+
             <Box
                 sx={{
                     position: 'fixed',
@@ -271,6 +547,7 @@ export default function AchatCartons({
                     boxShadow: '0 -10px 30px rgba(0, 0, 0, 0.5)'
                 }}
             >
+
                 <Box
                     sx={{
                         maxWidth: '1200px',
@@ -282,20 +559,36 @@ export default function AchatCartons({
                         px: { xs: 1, sm: 2 }
                     }}
                 >
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1, sm: 1.5 } }}>
+
+                    <Box
+                        sx={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: { xs: 1, sm: 1.5 }
+                        }}
+                    >
+
                         <Chip
                             label={`${nombreCartonsPossedes + cartonsSelectionnes.length} / ${maxCarton}`}
                             size="small"
                             sx={{
-                                fontWeight: '800',
+                                fontWeight: 800,
                                 borderRadius: '8px',
-                                bgcolor: estLimiteAtteinte ? '#2e7d32' : cartonsSelectionnes.length > 0 ? '#0284c7' : '#334155',
+                                bgcolor: estLimiteAtteinte
+                                    ? '#2e7d32'
+                                    : cartonsSelectionnes.length > 0
+                                        ? '#0284c7'
+                                        : '#334155',
                                 color: '#ffffff',
-                                fontSize: { xs: '0.75rem', sm: '0.85rem' }
+                                fontSize: {
+                                    xs: '0.75rem',
+                                    sm: '0.85rem'
+                                }
                             }}
                         />
 
                         {cartonsSelectionnes.length > 0 && (
+
                             <Button
                                 size="small"
                                 startIcon={<DeleteSweepIcon />}
@@ -304,35 +597,91 @@ export default function AchatCartons({
                                     color: '#f87171',
                                     bgcolor: 'rgba(239, 68, 68, 0.12)',
                                     borderRadius: '8px',
-                                    px: { xs: 1, sm: 1.5 },
+                                    px: {
+                                        xs: 1,
+                                        sm: 1.5
+                                    },
                                     py: 0.5,
                                     fontSize: '0.75rem',
-                                    fontWeight: '700',
+                                    fontWeight: 700,
                                     textTransform: 'none',
-                                    '&:hover': { bgcolor: 'rgba(239, 68, 68, 0.25)' }
+
+                                    '&:hover': {
+                                        bgcolor: 'rgba(239, 68, 68, 0.25)'
+                                    }
                                 }}
                             >
-                                <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>
+
+                                <Box
+                                    component="span"
+                                    sx={{
+                                        display: {
+                                            xs: 'none',
+                                            sm: 'inline'
+                                        }
+                                    }}
+                                >
                                     Effacer
                                 </Box>
+
                             </Button>
+
                         )}
 
                         {cartonsSelectionnes.length > 0 ? (
+
                             <Box>
-                                <Typography variant="caption" sx={{ color: '#94a3b8', display: { xs: 'none', sm: 'block' } }}>
+
+                                <Typography
+                                    variant="caption"
+                                    sx={{
+                                        color: '#94a3b8',
+                                        display: {
+                                            xs: 'none',
+                                            sm: 'block'
+                                        }
+                                    }}
+                                >
                                     Montant total
                                 </Typography>
-                                <Typography variant="subtitle1" sx={{ fontWeight: '800', color: '#38bdf8', lineHeight: 1, fontSize: { xs: '0.95rem', sm: '1.1rem' } }}>
+
+                                <Typography
+                                    variant="subtitle1"
+                                    sx={{
+                                        fontWeight: 800,
+                                        color: '#38bdf8',
+                                        lineHeight: 1,
+                                        fontSize: {
+                                            xs: '0.95rem',
+                                            sm: '1.1rem'
+                                        }
+                                    }}
+                                >
                                     {prixTotal.toLocaleString()} Ar
                                 </Typography>
+
                             </Box>
+
                         ) : (
-                            <Typography variant="caption" sx={{ color: '#64748b', display: { xs: 'none', sm: 'block' } }}>
+
+                            <Typography
+                                variant="caption"
+                                sx={{
+                                    color: '#64748b',
+                                    display: {
+                                        xs: 'none',
+                                        sm: 'block'
+                                    }
+                                }}
+                            >
                                 Aucun carton sélectionné
                             </Typography>
+
                         )}
+
                     </Box>
+
+                    {/* BOUTON ACHETER */}
 
                     <Button
                         variant="contained"
@@ -344,20 +693,36 @@ export default function AchatCartons({
                         }
                         onClick={onAcheter}
                         sx={{
-                            py: { xs: 1, sm: 1.2 },
-                            px: { xs: 2.5, sm: 4 },
+                            py: {
+                                xs: 1,
+                                sm: 1.2
+                            },
+                            px: {
+                                xs: 2.5,
+                                sm: 4
+                            },
                             borderRadius: '12px',
-                            fontWeight: '800',
-                            fontSize: { xs: '0.85rem', sm: '1rem' },
+                            fontWeight: 800,
+                            fontSize: {
+                                xs: '0.85rem',
+                                sm: '1rem'
+                            },
                             textTransform: 'none',
+
                             background: cartonsSelectionnes.length > 0
                                 ? 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)'
                                 : '#334155',
-                            color: cartonsSelectionnes.length > 0 ? '#ffffff' : '#94a3b8',
+
+                            color: cartonsSelectionnes.length > 0
+                                ? '#ffffff'
+                                : '#94a3b8',
+
                             boxShadow: cartonsSelectionnes.length > 0
                                 ? '0 0 20px rgba(2, 132, 199, 0.5)'
                                 : 'none',
+
                             transition: 'all 0.25s ease',
+
                             '&:hover': {
                                 transform: 'translateY(-2px)',
                                 boxShadow: '0 0 28px rgba(2, 132, 199, 0.7)'
@@ -366,8 +731,13 @@ export default function AchatCartons({
                     >
                         Acheter {cartonsSelectionnes.length > 0 && `(${cartonsSelectionnes.length})`}
                     </Button>
+
                 </Box>
+
             </Box>
+
         </Box>
+
     );
+
 }

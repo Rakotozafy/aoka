@@ -5,10 +5,10 @@ import axios from "axios";
    CONFIGURATION GÉNÉRALE
 ========================================================= */
 const hostname = window.location.hostname;
-const API_URL = `http://${hostname}:4000/api`;
+// const API_URL = `http://${hostname}:4000/api`;
+const API_URL = "http://192.168.2.106:4000/api";
+export const SOCKET_URL = API_URL.replace(/\/api$/, "");
 
-console.log('Frontend :', window.location.origin);
-console.log('API utilisée :', API_URL);
 
 const api = axios.create({
   baseURL: API_URL,

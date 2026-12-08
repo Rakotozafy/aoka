@@ -51,9 +51,14 @@ export const MesCartonsSection = memo(({
                             transition: "all 0.2s ease",
                             "&:hover": { borderColor: "rgba(56,189,248,0.3)" },
                         }}>
+
                         <Carton
                             carton={carton}
                             titre={`Carton N° ${carton?.numeroGlobal ?? index + 1}`}
+                            isSelected={false}
+                            estLimiteAtteinte={false}
+                            onClick={undefined}
+                            colorTheme={undefined}
                             numerosTires={derniersNumeros}
                         />
                     </Box>

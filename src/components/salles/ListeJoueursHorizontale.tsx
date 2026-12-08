@@ -246,7 +246,12 @@ export default function ListeJoueursHorizontale({ joueurs = [], nombreJoueurs = 
                                             carton={cartonData}
                                             titre={`N° ${cartonData.numeroGlobal || (index + 1)}`}
                                             isSelected={false}
+                                            estLimiteAtteinte={false}
+                                            onClick={undefined}
+                                            colorTheme="purple"
+                                        // ['purple', 'blue', 'green', 'red']
                                         />
+
                                     </Box>
                                 );
                             })}

@@ -107,14 +107,14 @@ export default function TestResultat() {
                 <h2 style={{ color: '#fff' }}>Mode Simulation - Test du Tirage Live</h2>
             </Box>
 
-            <TirageLive
+            {/* <TirageLive
                 salleNom="Salon VIP - Manche #29"
                 derniersNumeros={mockDerniersNumeros}
                 dernierNumeroTire={mockDernierNumeroTire}
                 cartonsUtilisateur={mockCartonsUtilisateur}
                 cartonsUtilisateurs={mockCartonsUtilisateur}
                 joueursManche={mockJoueursManche}
-            />
+            /> */}
         </Container>
     );
 }

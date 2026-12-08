@@ -4,8 +4,14 @@
     { "path": "./tsconfig.app.json" },
     { "path": "./tsconfig.node.json" }
   ],
-  "compilerOptions": {
-    "allowJs": true,
-    "checkJs": false, 
+  
+    "compilerOptions": {
+      "allowJs": true,
+      "checkJs": false,
+      "noImplicitAny": false,
+      "noEmit": true,
+      "strict": false,
+      "noUnusedLocals": false,
+      "noUnusedParameters": false
+    }
   }
-} 

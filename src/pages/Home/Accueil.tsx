@@ -317,7 +317,12 @@ const GameTileVisual = React.memo(function GameTileVisual({ type }: { type: Popu
         ];
 
         return (
-            <Stack direction="row" spacing={0.85} justifyContent="center" alignItems="center" sx={{ py: 1.5 }}>
+            <Stack direction="row" spacing={0.85} sx={{
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                py: 1.5
+            }}>
+
                 {balls.map((b, idx) => (
                     <Box
                         key={b.num}
@@ -467,7 +472,7 @@ export default function Accueil() {
         >
             <Container maxWidth="xl" sx={{ pt: { xs: 2, sm: 3.5 } }}>
                 {activeTab === 'jeux' && (
-                    <Grid container spacing={{ xs: 2.5, lg: 3 }} alignItems="stretch">
+                    <Grid container spacing={{ xs: 2.5, md: 3 }} sx={{ alignItems: 'stretch' }}                    >
                         {/* Colonne gauche */}
                         <Grid size={{ xs: 12, lg: 9 }}>
                             <Stack spacing={{ xs: 3, sm: 3.5 }}>
@@ -483,7 +488,7 @@ export default function Accueil() {
                                         boxShadow: `0 0 36px ${alpha(NEON_BLUE, 0.35)}, 0 22px 50px rgba(0, 0, 0, 0.65)`,
                                     }}
                                 >
-                                    <Grid container spacing={2} alignItems="center">
+                                    <Grid container spacing={2} sx={{ alignItems: "center" }} >
                                         <Grid size={{ xs: 12, md: 6 }}>
                                             <Stack spacing={1.75}>
                                                 <Typography
@@ -561,11 +566,13 @@ export default function Accueil() {
                                 <Box>
                                     <Stack
                                         direction="row"
-                                        alignItems="center"
-                                        justifyContent="space-between"
-                                        sx={{ mb: 2 }}
+
+                                        sx={{
+                                            alignItems: "center",
+                                            justifyContent: "space-between", mb: 2
+                                        }}
                                     >
-                                        <Stack direction="row" alignItems="center" spacing={1.25}>
+                                        <Stack direction="row" sx={{ alignItems: "center" }} spacing={1.25}>
                                             <Box
                                                 sx={{
                                                     width: 34,
@@ -580,7 +587,7 @@ export default function Accueil() {
                                             >
                                                 <CasinoRoundedIcon fontSize="small" />
                                             </Box>
-                                            <Typography variant="h6" fontWeight={900} color="#ffffff">
+                                            <Typography variant="h6" sx={{ fontWeight: 900, color: "#ffffff" }} >
                                                 Nos Jeux Populaires
                                             </Typography>
                                         </Stack>
@@ -721,7 +728,8 @@ export default function Accueil() {
 
                         {/* Colonne latérale droite */}
                         <Grid size={{ xs: 12, lg: 3 }}>
-                            <Stack spacing={2.5} height="100%">
+                            <Stack spacing={2.5} sx={{ height: "100%" }} >
+
                                 <Box
                                     sx={{
                                         p: 2.5,
@@ -731,10 +739,24 @@ export default function Accueil() {
                                         boxShadow: '0 14px 32px rgba(0, 0, 0, 0.55)',
                                     }}
                                 >
-                                    <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 1.25 }}>
-                                        <Typography variant="subtitle1" fontWeight={800} color="#ffffff">
+                                    <Stack
+                                        direction="row"
+                                        sx={{
+                                            alignItems: 'center',
+                                            justifyContent: 'space-between',
+                                            mb: 1.25,
+                                        }}
+                                    >
+                                        <Typography
+                                            variant="subtitle1"
+                                            sx={{
+                                                fontWeight: 800,
+                                                color: '#ffffff',
+                                            }}
+                                        >
                                             En ligne maintenant
                                         </Typography>
+
                                         <Box
                                             sx={{
                                                 width: 10,
@@ -747,24 +769,64 @@ export default function Accueil() {
                                         />
                                     </Stack>
 
-                                    <Stack direction="row" alignItems="center" spacing={1.25}>
+                                    <Stack
+                                        direction="row"
+                                        sx={{
+                                            alignItems: 'center',
+                                            gap: 1.25,
+                                        }}
+                                    >
                                         <PeopleAltRoundedIcon sx={{ color: NEON_CYAN }} />
-                                        <Typography variant="h6" fontWeight={900} color="#e0f2fe">
+
+                                        <Typography
+                                            variant="h6"
+                                            sx={{
+                                                fontWeight: 900,
+                                                color: '#e0f2fe',
+                                            }}
+                                        >
                                             {nombreJoueurs} {nombreJoueurs > 1 ? 'joueurs' : 'joueur'}
                                         </Typography>
                                     </Stack>
 
-                                    <Divider sx={{ my: 2, borderColor: 'rgba(255, 255, 255, 0.1)' }} />
+                                    <Divider
+                                        sx={{
+                                            my: 2,
+                                            borderColor: 'rgba(255, 255, 255, 0.1)',
+                                        }}
+                                    />
 
-                                    <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 1.5 }}>
-                                        <EmojiEventsRoundedIcon sx={{ color: NEON_CYAN, fontSize: 20 }} />
-                                        <Typography variant="subtitle2" fontWeight={800} color="#f8fafc">
+                                    <Stack
+                                        direction="row"
+                                        sx={{
+                                            alignItems: 'center',
+                                            gap: 1,
+                                            mb: 1.5,
+                                        }}
+                                    >
+                                        <EmojiEventsRoundedIcon
+                                            sx={{
+                                                color: NEON_CYAN,
+                                                fontSize: 20,
+                                            }}
+                                        />
+
+                                        <Typography
+                                            variant="subtitle2"
+                                            sx={{
+                                                fontWeight: 800,
+                                                color: '#f8fafc',
+                                            }}
+                                        >
                                             Joueurs dans le salon
                                         </Typography>
                                     </Stack>
 
                                     {activePlayersPreview.length === 0 ? (
-                                        <Typography variant="body2" sx={{ color: '#94a3b8' }}>
+                                        <Typography
+                                            variant="body2"
+                                            sx={{ color: '#94a3b8' }}
+                                        >
                                             En attente d&apos;autres joueurs...
                                         </Typography>
                                     ) : (
@@ -772,6 +834,7 @@ export default function Accueil() {
                                             {activePlayersPreview.map((joueur, idx) => {
                                                 const playerId = joueur.id ?? joueur._id;
                                                 const name = joueur.pseudo || joueur.nom || 'Joueur';
+
                                                 const isMe =
                                                     Boolean(currentUserId && playerId) &&
                                                     String(currentUserId) === String(playerId);
@@ -780,9 +843,9 @@ export default function Accueil() {
                                                     <Stack
                                                         key={playerId ?? `${name}-${idx}`}
                                                         direction="row"
-                                                        alignItems="center"
-                                                        justifyContent="space-between"
                                                         sx={{
+                                                            alignItems: 'center',
+                                                            justifyContent: 'space-between',
                                                             px: 1.25,
                                                             py: 0.75,
                                                             borderRadius: 2.5,
@@ -795,7 +858,14 @@ export default function Accueil() {
                                                             )}`,
                                                         }}
                                                     >
-                                                        <Stack direction="row" alignItems="center" spacing={1} minWidth={0}>
+                                                        <Stack
+                                                            direction="row"
+                                                            sx={{
+                                                                minWidth: 0,
+                                                                alignItems: 'center',
+                                                                gap: 1,
+                                                            }}
+                                                        >
                                                             <Avatar
                                                                 sx={{
                                                                     width: 26,
@@ -808,10 +878,18 @@ export default function Accueil() {
                                                             >
                                                                 {name[0]?.toUpperCase() || 'J'}
                                                             </Avatar>
-                                                            <Typography variant="body2" fontWeight={700} noWrap>
+
+                                                            <Typography
+                                                                variant="body2"
+                                                                noWrap
+                                                                sx={{
+                                                                    fontWeight: 700,
+                                                                }}
+                                                            >
                                                                 {name}
                                                             </Typography>
                                                         </Stack>
+
                                                         {isMe && (
                                                             <Chip
                                                                 label="Toi"
@@ -831,6 +909,7 @@ export default function Accueil() {
                                         </Stack>
                                     )}
                                 </Box>
+
 
                                 {/* Carte Récompenses violet / bleu néon */}
                                 <Box
@@ -912,7 +991,7 @@ export default function Accueil() {
                             border: `1.5px solid ${alpha(NEON_CYAN, 0.38)}`,
                         }}
                     >
-                        <Typography variant="h5" fontWeight={900} color="#ffffff" gutterBottom>
+                        <Typography variant="h5" sx={{ fontWeight: 900, color: "#ffffff" }} gutterBottom>
                             Transaction
                         </Typography>
                         <Typography variant="body2" sx={{ color: '#bae6fd' }}>
@@ -930,7 +1009,7 @@ export default function Accueil() {
                             border: `1.5px solid ${alpha(VIVID_PURPLE, 0.45)}`,
                         }}
                     >
-                        <Typography variant="h5" fontWeight={900} color="#ffffff" gutterBottom>
+                        <Typography variant="h5" sx={{ fontWeight: 900, color: "#ffffff" }} gutterBottom>
                             Profile
                         </Typography>
                         <Typography variant="body2" sx={{ color: '#e9d5ff' }}>

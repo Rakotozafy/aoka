@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { ThemeProvider, createTheme, CssBaseline } from '@mui/material';
@@ -11,9 +11,8 @@ import { chargerProfil } from './Redux/Actions/authAction.js';
 import type { AppDispatch } from './Redux/store';
 import Salles from './pages/Salle/Salles.js';
 import SalleDetail from './components/salles/SalleDetail.js';
-import TestResultat from './pages/Salle/testlive.js';
+// import TestResultat from './pages/Salle/testlive.js';
 import AppLayout from './layout/AppLayout';
-import LotoAmbientLayout from './layout/LotoAmbientLayout.js';
 const theme = createTheme({
   palette: {
     mode: 'dark',
@@ -66,10 +65,9 @@ export default function App() {
             }
           >
             <Route path="/accueil" element={<Accueil />} />
-
             <Route path="/salles" element={<Salles />} />
             <Route path="/salle/:id" element={<SalleDetail />} />
-            <Route path="/test" element={<TestResultat />} />
+            {/* <Route path="/test" element={<TestResultat />} /> */}
           </Route>
 
           {/* Redirection par défaut */}

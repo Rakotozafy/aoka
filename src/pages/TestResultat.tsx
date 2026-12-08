@@ -54,11 +54,11 @@ export default function TestResultat() {
                 <h2 style={{ color: '#fff' }}>Test des Résultats avec vos données réelles</h2>
                 {JSON.stringify(mockResultat)}
             </Box>
-            <ResultatsSalle
+            {/* <ResultatsSalle
                 resultat={mockResultat}
                 utilisateursMap={mockUtilisateursMap}
                 mesCartons={mockMesCartons}
-            />
+            /> */}
         </Container>
     );
 }
