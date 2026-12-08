@@ -1,0 +1,312 @@
+[
+    {
+        "_id": "6accdd984ddbfb4e2783f572",
+        "pseudo": "punisher",
+        "avatar": null,
+        "cartons": [
+            {
+                "_id": "6ae374d90198c65030f095db",
+                "cartonId": {
+                    "_id": "6accfd6db58f2486151ee7dd",
+                    "numeroGlobal": 2,
+                    "grille": [
+                        [
+                            2,
+                            14,
+                            null,
+                            31,
+                            null,
+                            52,
+                            63,
+                            null,
+                            null
+                        ],
+                        [
+                            null,
+                            null,
+                            null,
+                            34,
+                            44,
+                            59,
+                            null,
+                            71,
+                            89
+                        ],
+                        [
+                            3,
+                            null,
+                            24,
+                            39,
+                            null,
+                            null,
+                            66,
+                            78,
+                            null
+                        ]
+                    ]
+                }
+            },
+            {
+                "_id": "6ae374d90198c65030f095dd",
+                "cartonId": {
+                    "_id": "6accfd6db58f2486151ee7ed",
+                    "numeroGlobal": 6,
+                    "grille": [
+                        [
+                            3,
+                            null,
+                            22,
+                            null,
+                            null,
+                            null,
+                            60,
+                            71,
+                            80
+                        ],
+                        [
+                            5,
+                            16,
+                            null,
+                            null,
+                            null,
+                            null,
+                            63,
+                            72,
+                            81
+                        ],
+                        [
+                            8,
+                            null,
+                            null,
+                            null,
+                            47,
+                            54,
+                            68,
+                            74,
+                            null
+                        ]
+                    ]
+                }
+            },
+            {
+                "_id": "6ae374d90198c65030f095df",
+                "cartonId": {
+                    "_id": "6accfd6db58f2486151ee7f1",
+                    "numeroGlobal": 7,
+                    "grille": [
+                        [
+                            2,
+                            null,
+                            null,
+                            31,
+                            45,
+                            null,
+                            60,
+                            null,
+                            86
+                        ],
+                        [
+                            null,
+                            null,
+                            null,
+                            39,
+                            46,
+                            null,
+                            62,
+                            74,
+                            89
+                        ],
+                        [
+                            null,
+                            19,
+                            20,
+                            null,
+                            null,
+                            51,
+                            64,
+                            79,
+                            null
+                        ]
+                    ]
+                }
+            },
+            {
+                "_id": "6ae374d90198c65030f095e1",
+                "cartonId": {
+                    "_id": "6accfd6db58f2486151ee801",
+                    "numeroGlobal": 11,
+                    "grille": [
+                        [
+                            null,
+                            16,
+                            21,
+                            null,
+                            41,
+                            54,
+                            null,
+                            70,
+                            null
+                        ],
+                        [
+                            null,
+                            null,
+                            24,
+                            null,
+                            48,
+                            58,
+                            62,
+                            null,
+                            84
+                        ],
+                        [
+                            1,
+                            null,
+                            29,
+                            null,
+                            null,
+                            null,
+                            65,
+                            71,
+                            87
+                        ]
+                    ]
+                }
+            },
+            {
+                "_id": "6ae374d90198c65030f095e3",
+                "cartonId": {
+                    "_id": "6accfd6db58f2486151ee7fd",
+                    "numeroGlobal": 10,
+                    "grille": [
+                        [
+                            4,
+                            null,
+                            23,
+                            35,
+                            null,
+                            null,
+                            62,
+                            null,
+                            83
+                        ],
+                        [
+                            9,
+                            null,
+                            null,
+                            37,
+                            40,
+                            null,
+                            65,
+                            70,
+                            null
+                        ],
+                        [
+                            null,
+                            12,
+                            24,
+                            null,
+                            null,
+                            null,
+                            67,
+                            72,
+                            89
+                        ]
+                    ]
+                }
+            }
+        ],
+        "partagerCartons": true
+    },
+    {
+        "_id": "6adaf335feda171c82eb6319",
+        "pseudo": "punisher0",
+        "avatar": null,
+        "cartons": [
+            {
+                "_id": "6ae374ec0198c65030f095fc",
+                "cartonId": {
+                    "_id": "6accfd6eb58f2486151ee8d1",
+                    "numeroGlobal": 63,
+                    "grille": [
+                        [
+                            1,
+                            11,
+                            null,
+                            null,
+                            null,
+                            53,
+                            61,
+                            null,
+                            85
+                        ],
+                        [
+                            8,
+                            12,
+                            null,
+                            31,
+                            null,
+                            null,
+                            null,
+                            70,
+                            89
+                        ],
+                        [
+                            null,
+                            13,
+                            null,
+                            34,
+                            null,
+                            55,
+                            65,
+                            null,
+                            90
+                        ]
+                    ]
+                }
+            },
+            {
+                "_id": "6ae374ec0198c65030f095fe",
+                "cartonId": {
+                    "_id": "6accfd6eb58f2486151ee8ed",
+                    "numeroGlobal": 70,
+                    "grille": [
+                        [
+                            1,
+                            11,
+                            null,
+                            null,
+                            44,
+                            56,
+                            null,
+                            null,
+                            83
+                        ],
+                        [
+                            6,
+                            17,
+                            24,
+                            null,
+                            45,
+                            57,
+                            null,
+                            null,
+                            null
+                        ],
+                        [
+                            null,
+                            18,
+                            25,
+                            39,
+                            49,
+                            null,
+                            null,
+                            null,
+                            87
+                        ]
+                    ]
+                }
+            }
+        ],
+        "partagerCartons": true
+    }
+]
