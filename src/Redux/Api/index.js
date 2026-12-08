@@ -6,7 +6,9 @@ import axios from "axios";
 ========================================================= */
 const hostname = window.location.hostname;
 // const API_URL = `http://${hostname}:4000/api`;
-const API_URL = "http://192.168.2.106:4000/api";
+// const API_URL = "http://192.168.2.106:4000/api";
+const API_URL = "https://server-aoka.onrender.com";
+
 export const SOCKET_URL = API_URL.replace(/\/api$/, "");
 
 
